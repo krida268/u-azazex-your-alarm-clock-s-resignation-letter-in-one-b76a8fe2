@@ -1,10 +1,8 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync as ensureFolder, writeFileSync as putFile } from "node:fs";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const first = "Effective tomorrow I resign: you hired me for one brave 6:30, not nine separate surrenders ";
-const second = "at nine-minute intervals; please collect your handover note from the nightstand.";
-const entry = first + second;
+const outFolder = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const letterText =
+  "I resign effective Friday. Handover: the 5:30 gym alarm has never worked, the 6:30 is a negotiation my log scores at two wins in 214 mornings, and the 7:15 panic is yours; it always was.";
 
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), entry + "\n", "utf8");
+ensureFolder(outFolder, { recursive: true });
+putFile(`${outFolder}/entry.txt`, `${letterText}\n`, "utf8");
